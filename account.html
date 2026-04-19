@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — EZ Cleaners Plus</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.account-hero{background:linear-gradient(135deg,#111E4A 0%,#1B2D6B 100%);padding:calc(72px + 60px) 5% 60px;text-align:center;}
+.account-hero h1{font-size:clamp(36px,6vw,60px);font-weight:900;color:#fff;margin-bottom:12px;}
+.account-hero p{color:rgba(255,255,255,0.65);font-size:16px;}
+.account-wrap{max-width:520px;margin:60px auto;padding:0 20px 80px;}
+.auth-tabs{display:flex;border-radius:10px;overflow:hidden;border:1.5px solid #e5e7eb;margin-bottom:32px;}
+.auth-tab{flex:1;padding:13px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;background:#f9fafb;color:#6b7280;border:none;transition:.2s;}
+.auth-tab.active{background:#1B2D6B;color:#fff;}
+.auth-panel{display:none;}.auth-panel.active{display:block;}
+.auth-card{background:#fff;border-radius:16px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,0.08);}
+.auth-field{margin-bottom:18px;}
+.auth-field label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;}
+.auth-field input{width:100%;padding:11px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;transition:.2s;box-sizing:border-box;}
+.auth-field input:focus{border-color:#1B2D6B;}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.auth-btn{width:100%;padding:13px;background:#1B2D6B;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s;}
+.auth-btn:hover{background:#243d8f;}
+.auth-btn:disabled{opacity:.6;cursor:not-allowed;}
+.auth-err{display:none;background:#fef2f2;color:#dc2626;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;}
+.auth-ok{display:none;background:#f0fdf4;color:#16a34a;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;}
+.profile-email{font-size:13px;color:#6b7280;margin-bottom:24px;padding:10px 14px;background:#f9fafb;border-radius:8px;}
+.signout-btn{width:100%;padding:11px;background:#fff;color:#dc2626;border:1.5px solid #dc2626;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;transition:.2s;}
+.signout-btn:hover{background:#fef2f2;}
+.success-box{text-align:center;padding:48px 24px;}
+.success-box .check{font-size:64px;margin-bottom:16px;}
+.success-box h2{font-size:28px;font-weight:800;color:#1B2D6B;margin-bottom:10px;}
+.success-box p{color:#6b7280;margin-bottom:24px;}
+</style>
+</head>
+<body>
+
+<div class="sticky-cta" id="stickyCta"><a href="book.html">📅 Book a Pickup</a></div>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileClose">✕</button>
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="book.html">Book Now</a>
+  <a href="about.html">About & Contact</a>
+  <a href="account.html" class="active" data-auth-link>My Account</a>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">EZ <span class="logo-accent">CLEANERS</span> PLUS<span class="nav-logo-badge">★ 5-Star</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="book.html">Book Now</a>
+      <a href="about.html">About & Contact</a>
+      <a href="account.html" class="active" data-auth-link>My Account</a>
+    </div>
+    <a href="book.html" class="btn btn-gold btn-sm nav-cta">Schedule Pickup</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="account-hero">
+  <h1>My Account</h1>
+  <p>Sign in to manage your profile and bookings.</p>
+</div>
+
+<div class="account-wrap">
+
+  <!-- AUTH FORMS -->
+  <div id="authForms">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="signinPanel">Sign In</button>
+      <button class="auth-tab" data-tab="signupPanel">Create Account</button>
+    </div>
+
+    <!-- SIGN IN -->
+    <div class="auth-panel active" id="signinPanel">
+      <div class="auth-card">
+        <div class="auth-err" id="signinError"></div>
+        <form id="signinForm">
+          <div class="auth-field"><label>Email</label><input type="email" id="signin_email" placeholder="you@email.com" required></div>
+          <div class="auth-field"><label>Password</label><input type="password" id="signin_password" placeholder="••••••••" required></div>
+          <button class="auth-btn" type="submit" id="signinBtn">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="auth-panel" id="signupPanel">
+      <div class="auth-card">
+        <div class="auth-err" id="signupError"></div>
+        <form id="signupForm">
+          <div class="auth-row">
+            <div class="auth-field"><label>First Name</label><input type="text" id="signup_first_name" placeholder="Carlos" required></div>
+            <div class="auth-field"><label>Last Name</label><input type="text" id="signup_last_name" placeholder="Reyes" required></div>
+          </div>
+          <div class="auth-field"><label>Phone</label><input type="tel" id="signup_phone" placeholder="(555) 000-0000" required></div>
+          <div class="auth-field"><label>Address</label><input type="text" id="signup_address" placeholder="123 Main St, City, FL" required></div>
+          <div class="auth-field"><label>Email</label><input type="email" id="signup_email" placeholder="you@email.com" required></div>
+          <div class="auth-field"><label>Password</label><input type="password" id="signup_password" placeholder="Min. 8 characters" required></div>
+          <div class="auth-field"><label>Confirm Password</label><input type="password" id="signup_confirm" placeholder="Repeat password" required></div>
+          <button class="auth-btn" type="submit" id="signupBtn">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS (email confirmation) -->
+  <div id="authSuccess" style="display:none;">
+    <div class="auth-card success-box">
+      <div class="check">📧</div>
+      <h2>Almost there, <span id="authSuccessName"></span>!</h2>
+      <p>We sent a confirmation link to your email. Click it to activate your account, then sign in.</p>
+      <a href="account.html" class="btn btn-gold btn-lg" style="display:inline-block;">Go to Sign In</a>
+    </div>
+  </div>
+
+  <!-- PROFILE (shown when logged in) -->
+  <div id="profileSection" style="display:none;">
+    <div class="auth-card">
+      <h2 style="font-size:22px;font-weight:800;color:#1B2D6B;margin-bottom:6px;">Your Profile</h2>
+      <div class="profile-email">📧 <span id="profile_email_display"></span></div>
+      <div class="auth-ok" id="profileSuccess"></div>
+      <div class="auth-err" id="profileError"></div>
+      <form id="profileForm">
+        <div class="auth-row">
+          <div class="auth-field"><label>First Name</label><input type="text" id="profile_first_name" required></div>
+          <div class="auth-field"><label>Last Name</label><input type="text" id="profile_last_name" required></div>
+        </div>
+        <div class="auth-field"><label>Phone</label><input type="tel" id="profile_phone" required></div>
+        <div class="auth-field"><label>Address</label><input type="text" id="profile_address"></div>
+        <button class="auth-btn" type="submit" id="saveProfileBtn">💾 Save Changes</button>
+      </form>
+      <button class="signout-btn" id="signoutBtn">Sign Out</button>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:#111E4A;color:rgba(255,255,255,0.55);text-align:center;padding:32px 20px;font-size:13px;">
+  <div style="margin-bottom:8px;"><a href="index.html" style="color:#C9A84C;font-weight:700;text-decoration:none;">EZ CLEANERS PLUS</a></div>
+  <div>© 2025 EZ Cleaners Plus. All rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

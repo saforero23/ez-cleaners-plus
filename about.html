@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us & Contact | EZ Cleaners Plus</title>
+  <meta name="description" content="Learn about EZ Cleaners Plus — our story, our team, and how to reach us. Serving the community with premium dry cleaning and laundry services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── About-page specific styles ── */
+    .about-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f1d4a 100%);
+      color: #fff;
+      padding: 120px 0 80px;
+      text-align: center;
+    }
+    .about-hero .tag {
+      display: inline-block;
+      background: rgba(201,168,76,.15);
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,.35);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .about-hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .about-hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.75);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Story section */
+    .story-section {
+      padding: 90px 0;
+      background: #fff;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .story-img-wrap {
+      position: relative;
+    }
+    .story-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--navy) 0%, #2a3d8f 100%);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.6);
+      font-size: 3.5rem;
+      gap: 12px;
+    }
+    .story-img-placeholder span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+    }
+    .story-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      box-shadow: 0 8px 24px rgba(201,168,76,.4);
+    }
+    .story-badge strong {
+      display: block;
+      font-size: 2rem;
+    }
+    .story-content .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .story-content h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .story-content p {
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .story-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(201,168,76,.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .value-item h4 {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .value-item p {
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Stats bar */
+    .stats-section {
+      background: var(--navy);
+      padding: 60px 0;
+      color: #fff;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    .stat-item .num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-item .label {
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+      margin-top: 4px;
+    }
+
+    /* Team section */
+    .team-section {
+      padding: 90px 0;
+      background: var(--bg-light);
+    }
+    .team-section .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .team-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .team-avatar {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    .team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, #1B2D6B, #2a3d8f); }
+    .team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, #b8892c, #C9A84C); }
+    .team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, #1d5c3a, #2d8a59); }
+    .team-card-body {
+      padding: 20px 24px 28px;
+    }
+    .team-card-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 12px;
+    }
+    .team-card-body p {
+      font-size: .875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 90px 0;
+      background: #fff;
+    }
+    .faq-section .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Contact section */
+    .contact-section {
+      padding: 90px 0;
+      background: var(--bg-light);
+    }
+    .contact-section .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-info-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      border-left: 4px solid var(--gold);
+    }
+    .contact-info-card .icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(201,168,76,.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-info-card h4 {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: .95rem;
+    }
+    .contact-info-card p {
+      font-size: .88rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .contact-info-card a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-info-card a:hover { color: var(--gold); }
+
+    /* Hours table */
+    .hours-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--gold);
+    }
+    .hours-card h4 {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .875rem;
+    }
+    .hours-table tr td {
+      padding: 7px 0;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .hours-table .closed { color: #ef4444 !important; }
+
+    /* Contact form */
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+    .contact-form-wrap h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .contact-form-wrap > p {
+      color: var(--text-muted);
+      font-size: .9rem;
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .contact-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 15px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .contact-submit:hover {
+      background: #142254;
+      transform: translateY(-2px);
+    }
+    #contactSuccess {
+      display: none;
+      text-align: center;
+      padding: 32px 0;
+    }
+    #contactSuccess .success-icon { font-size: 3rem; margin-bottom: 12px; }
+    #contactSuccess h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    #contactSuccess p { color: var(--text-muted); }
+
+    /* Map placeholder */
+    .map-section {
+      padding: 0 0 90px;
+      background: var(--bg-light);
+    }
+    .map-placeholder {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(135deg, var(--navy) 0%, #2a3d8f 100%);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.7);
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .map-placeholder .map-icon { font-size: 3rem; }
+    .map-placeholder strong { color: #fff; font-size: 1.1rem; }
+    .map-placeholder a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+    .map-placeholder a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .story-grid { grid-template-columns: 1fr; gap: 40px; }
+      .story-img-wrap { max-width: 480px; margin: 0 auto; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    }
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+      .story-values { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 20px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">👔</span>
+        <span>EZ <strong>Cleaners</strong> Plus</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html" class="active">About</a>
+        <a href="account.html" data-auth-link>My Account</a>
+        <a href="book.html" class="btn btn-gold nav-cta">Book Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══ MOBILE NAV ══ -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">🧺 Services</a>
+      <a href="about.html">👥 About</a>
+      <a href="account.html" data-auth-link>👤 My Account</a>
+      <a href="book.html" class="btn btn-gold">📅 Book Now</a>
+    </nav>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <span class="tag">Our Story</span>
+      <h1>Cleaning Done Right,<br/>Every Single Time</h1>
+      <p>Family-owned and community-driven — EZ Cleaners Plus was built on a simple promise: treat every garment like it's our own.</p>
+    </div>
+  </section>
+
+  <!-- ══ STORY ══ -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img-wrap reveal">
+          <div class="story-img-placeholder">
+            <span>🧺</span>
+            <span>EZ Cleaners Plus</span>
+          </div>
+          <div class="story-badge">
+            <strong>10+</strong>
+            Years of<br/>Excellence
+          </div>
+        </div>
+        <div class="story-content reveal">
+          <span class="section-tag">Who We Are</span>
+          <h2>A Family Business Built on Trust &amp; Quality</h2>
+          <p>EZ Cleaners Plus was founded over a decade ago with a single storefront and a big dream: to give our neighbors access to professional garment care that's genuinely affordable. What started as a two-person operation has grown into a full-service dry cleaning and laundry studio trusted by hundreds of families.</p>
+          <p>We use eco-friendly solvents and detergents, invest in modern equipment, and most importantly — we take time with every item that comes through our doors. No shortcuts, no guesswork. Just clean clothes and happy customers.</p>
+          <div class="story-values">
+            <div class="value-item">
+              <div class="value-icon">🌿</div>
+              <div>
+                <h4>Eco-Friendly</h4>
+                <p>Green solvents and sustainable practices throughout.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">⚡</div>
+              <div>
+                <h4>Fast Turnaround</h4>
+                <p>Most orders ready in 24–48 hours.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">💎</div>
+              <div>
+                <h4>Expert Care</h4>
+                <p>Trained professionals handle every garment.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🛡️</div>
+              <div>
+                <h4>100% Guaranteed</h4>
+                <p>Not happy? We'll make it right, free of charge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATS ══ -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <span class="num">2,500+</span>
+          <span class="label">Happy Customers</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="num">10+</span>
+          <span class="label">Years in Business</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="num">50K+</span>
+          <span class="label">Garments Cleaned</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="num">4.9★</span>
+          <span class="label">Average Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TEAM ══ -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">The People Behind Your Clean</p>
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-sub">Experienced, friendly, and passionate about garment care.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-avatar">👨‍💼</div>
+          <div class="team-card-body">
+            <h3>Carlos Reyes</h3>
+            <p class="team-role">Founder &amp; Owner</p>
+            <p>With 15+ years in garment care, Carlos built EZ Cleaners Plus from the ground up. His eye for detail and commitment to quality sets the standard for the whole team.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">👩‍🔬</div>
+          <div class="team-card-body">
+            <h3>Maria Sanchez</h3>
+            <p class="team-role">Head Dry Cleaning Specialist</p>
+            <p>Maria is our fabric expert. She identifies the right treatment for every material — from delicate silks to heavy wool coats — and ensures each piece comes back flawless.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">🧵</div>
+          <div class="team-card-body">
+            <h3>James Liu</h3>
+            <p class="team-role">Master Tailor &amp; Alterations</p>
+            <p>James brings 20 years of tailoring experience. Whether it's a hem, a zipper, or a full re-fit, James makes sure every alteration is seamless and precise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FAQ ══ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Got Questions?</p>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            How long does dry cleaning take?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Standard dry cleaning typically takes 24–48 hours. For large orders or specialty items like wedding gowns or leather, we may need 3–5 business days. We'll always give you an accurate timeline when you drop off.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you offer pickup and delivery?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! You can schedule a pickup directly from our <a href="book.html">Book Now</a> page. We'll come to you, clean your items, and return them on a schedule that works for you.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            What if something gets damaged?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We stand behind our work 100%. In the rare event that something is damaged in our care, we'll work with you to repair, replace, or reimburse — no hassle, no runaround.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you clean wedding dresses and formal wear?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. We specialize in wedding gown preservation, bridesmaids' dresses, suits, tuxedos, and other formal attire. These are treated with extra care and our premium cleaning process.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Are your cleaning products safe and eco-friendly?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. We use PERC-free, environmentally responsible solvents and detergents that are safe for your family and gentle on your garments — without sacrificing cleaning power.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            What payment methods do you accept?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We accept all major credit and debit cards, cash, and mobile payments (Apple Pay, Google Pay). Payment is collected at pickup/delivery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Get In Touch</p>
+        <h2 class="section-title">We'd Love to Hear From You</h2>
+        <p class="section-sub">Questions, feedback, or just want to say hello — reach out any time.</p>
+      </div>
+      <div class="contact-grid">
+        <!-- Left column: info + hours -->
+        <div class="contact-left reveal">
+          <div class="contact-info-cards">
+            <div class="contact-info-card">
+              <div class="icon">📞</div>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:+13055550100">(305) 555-0100</a></p>
+                <p>Mon–Sat, 7am–7pm</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:hello@ezcleanersplus.com">hello@ezcleanersplus.com</a></p>
+                <p>We reply within 24 hours</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="icon">📍</div>
+              <div>
+                <h4>Location</h4>
+                <p>123 Main Street, Suite A<br/>Miami, FL 33101</p>
+              </div>
+            </div>
+          </div>
+          <br/>
+          <div class="hours-card">
+            <h4>🕐 Business Hours</h4>
+            <table class="hours-table">
+              <tr><td>Monday – Friday</td><td>7:00 AM – 7:00 PM</td></tr>
+              <tr><td>Saturday</td><td>8:00 AM – 5:00 PM</td></tr>
+              <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right column: form -->
+        <div class="reveal">
+          <div class="contact-form-wrap">
+            <div id="contactSuccess">
+              <div class="success-icon">✅</div>
+              <h3>Message Sent!</h3>
+              <p>Thanks for reaching out. We'll get back to you within 24 hours.</p>
+            </div>
+            <div id="contactFormWrap">
+              <h3>Send Us a Message</h3>
+              <p>Fill out the form below and we'll get back to you promptly.</p>
+              <form id="contactForm">
+                <div class="form-row" style="margin-bottom:16px">
+                  <div class="form-group">
+                    <label for="c_name">Your Name *</label>
+                    <input type="text" id="c_name" name="c_name" class="form-input" placeholder="Jane Smith" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="c_email">Email Address *</label>
+                    <input type="email" id="c_email" name="c_email" class="form-input" placeholder="jane@email.com" required />
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:16px">
+                  <label for="c_subject">Subject *</label>
+                  <input type="text" id="c_subject" name="c_subject" class="form-input" placeholder="How can we help?" required />
+                </div>
+                <div class="form-group" style="margin-bottom:20px">
+                  <label for="c_message">Message *</label>
+                  <textarea id="c_message" name="c_message" class="form-input" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+                </div>
+                <button type="submit" class="contact-submit">Send Message →</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MAP ══ -->
+  <section class="map-section">
+    <div class="container">
+      <div class="map-placeholder">
+        <span class="map-icon">📍</span>
+        <strong>123 Main Street, Suite A — Miami, FL 33101</strong>
+        <a href="https://maps.google.com/?q=123+Main+Street+Miami+FL" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STICKY CTA ══ -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="book.html" class="btn btn-gold">📅 Book a Pickup</a>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">👔 EZ <strong>Cleaners</strong> Plus</div>
+          <p>Professional dry cleaning, wash &amp; fold, and alterations. Serving our community with care and quality for over 10 years.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="Google">🔍</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html#dry-cleaning">Dry Cleaning</a></li>
+            <li><a href="services.html#wash-fold">Wash &amp; Fold</a></li>
+            <li><a href="services.html#alterations">Alterations</a></li>
+            <li><a href="book.html">Pickup &amp; Delivery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+            <li><a href="book.html">Book Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>📞 <a href="tel:+13055550100">(305) 555-0100</a></li>
+            <li>✉️ <a href="mailto:hello@ezcleanersplus.com">hello@ezcleanersplus.com</a></li>
+            <li>📍 123 Main Street, Miami FL</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 EZ Cleaners Plus. All rights reserved.</p>
+        <p>Made with ❤️ for our community.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    /* ── Contact form handler (no Supabase needed — mailto fallback) ── */
+    document.addEventListener('DOMContentLoaded', () => {
+      const form    = document.getElementById('contactForm');
+      const wrap    = document.getElementById('contactFormWrap');
+      const success = document.getElementById('contactSuccess');
+
+      if (!form) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name    = form.querySelector('#c_name').value.trim();
+        const email   = form.querySelector('#c_email').value.trim();
+        const subject = form.querySelector('#c_subject').value.trim();
+        const message = form.querySelector('#c_message').value.trim();
+
+        if (!name || !email || !subject || !message) {
+          window.showToast && window.showToast('Please fill in all fields.', 'error');
+          return;
+        }
+
+        /* Open mailto as fallback — can be replaced with Supabase/EmailJS later */
+        const mailtoLink = `mailto:hello@ezcleanersplus.com?subject=${encodeURIComponen

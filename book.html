@@ -1,0 +1,176 @@
+<\!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule a Pickup — EZ Cleaners Plus</title>
+<meta name="description" content="Book a free pickup online. EZ Cleaners Plus will pick up, clean, and deliver your garments back within 24 hours.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileClose">✕</button>
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="book.html" class="active">Book Now</a><a href="about.html">About &amp; Contact</a>
+  <a href="account.html" data-auth-link>My Account</a>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">EZ <span class="logo-accent">CLEANERS</span> PLUS<span class="nav-logo-badge">★ 5-Star</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="services.html">Services</a>
+      <a href="book.html" class="active">Book Now</a><a href="about.html">About &amp; Contact</a>
+      <a href="account.html" data-auth-link>My Account</a>
+    </div>
+    <a href="book.html" class="btn btn-gold btn-sm nav-cta">Schedule Pickup</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<\!-- PAGE HEADER -->
+<div class="page-header" id="book-top">
+  <div class="page-header-badge">📅 Easy Online Booking</div>
+  <h1>Schedule Your <span>Pickup</span></h1>
+  <p>Fill in the form below and we'll confirm your pickup within the hour. Fast, easy, no phone calls needed.</p>
+</div>
+
+<\!-- ═══ BOOKING SECTION ═══ -->
+<section style="background:var(--navy);padding:80px 5%;">
+  <div style="max-width:780px;margin:0 auto;">
+
+    <\!-- Trust badges -->
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px;" class="reveal">
+      <span class="badge badge-gold">🚐 Free Pickup</span>
+      <span class="badge badge-gold">⏱️ 24h Turnaround</span>
+      <span class="badge badge-gold">💯 Satisfaction Guaranteed</span>
+      <span class="badge badge-gold">🔒 Secure Booking</span>
+    </div>
+
+    <\!-- FORM -->
+    <form id="bookingForm" class="reveal" novalidate>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label light">Full Name *</label>
+          <input name="full_name" type="text" class="form-input dark" placeholder="John Smith" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label light">Phone Number *</label>
+          <input name="phone" type="tel" class="form-input dark" placeholder="(555) 000-0000" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label light">Email Address *</label>
+          <input name="email" type="email" class="form-input dark" placeholder="john@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label light">Pickup Date *</label>
+          <input name="pickup_date" type="date" class="form-input dark" required>
+        </div>
+        <div class="form-group span-2">
+          <label class="form-label light">Pickup Address *</label>
+          <input name="address" type="text" class="form-input dark" placeholder="123 Main Street, City, State, ZIP" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label light">Service Type *</label>
+          <select name="service_type" class="form-select dark" required>
+            <option value="" disabled selected>Select a service</option>
+            <option value="dry_cleaning">Dry Cleaning</option>
+            <option value="wash_fold">Wash &amp; Fold</option>
+            <option value="alterations">Alterations</option>
+            <option value="multiple">Multiple Services</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label light">Estimated Items</label>
+          <select name="item_count" class="form-select dark">
+            <option value="1-5">1–5 items</option>
+            <option value="6-10">6–10 items</option>
+            <option value="11-20">11–20 items</option>
+            <option value="20+">20+ items</option>
+          </select>
+        </div>
+        <div class="form-group span-2">
+          <label class="form-label light">Special Instructions / Notes</label>
+          <textarea name="notes" class="form-textarea dark" placeholder="Any stains, special fabrics, allergies, or delivery instructions for our team..."></textarea>
+        </div>
+        <div class="form-group span-2">
+          <button type="submit" id="bookingSubmit" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;font-size:17px;">
+            🎯 Confirm My Pickup
+          </button>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:rgba(255,255,255,0.4);">
+        🔒 Your information is secure · 100% Satisfaction Guaranteed · Free cancellation 24h before pickup
+      </p>
+    </form>
+
+    <\!-- SUCCESS STATE -->
+    <div id="bookingSuccess" style="display:none;text-align:center;padding:60px 32px;background:rgba(255,255,255,0.06);border:1px solid rgba(201,168,76,0.3);border-radius:20px;">
+      <div style="font-size:64px;margin-bottom:20px;">✅</div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:white;margin-bottom:12px;">Pickup Scheduled\!</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,0.65);max-width:420px;margin:0 auto 32px;line-height:1.7;">
+        We've received your request. Expect a confirmation text &amp; email within 30 minutes. See you soon\!
+      </p>
+      <a href="index.html" class="btn btn-gold">← Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<\!-- WHY BOOK WITH US -->
+<section style="background:var(--off-white);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="text-center mb-56 reveal">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">Our Promises to You</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+      <div class="card text-center reveal">
+        <span style="font-size:36px;display:block;margin-bottom:14px;">💯</span>
+        <h4 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Satisfaction Guarantee</h4>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Not happy? We re-clean your items for free — no questions asked.</p>
+      </div>
+      <div class="card text-center reveal" style="transition-delay:0.08s">
+        <span style="font-size:36px;display:block;margin-bottom:14px;">🛡️</span>
+        <h4 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Garment Protection</h4>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Every item is fully insured while in our care. Your clothes are safe.</p>
+      </div>
+      <div class="card text-center reveal" style="transition-delay:0.16s">
+        <span style="font-size:36px;display:block;margin-bottom:14px;">⏰</span>
+        <h4 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">On-Time Promise</h4>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">We deliver when promised. If we're late, your next clean is free.</p>
+      </div>
+      <div class="card text-center reveal" style="transition-delay:0.24s">
+        <span style="font-size:36px;display:block;margin-bottom:14px;">🌿</span>
+        <h4 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Eco-Friendly</h4>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Biodegradable, non-toxic solutions — safe for your family and the planet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">EZ <span>CLEANERS</span> PLUS</div>
+      <p class="footer-brand-desc">Premium dry cleaning and laundry. Trusted since 2012.</p>
+      <div class="footer-stars">★★★★★</div>
+    </div>
+    <div class="footer-col"><h5>Services</h5>
+      <a href="services.html#dry-cleaning">Dry Cleaning</a><a href="services.html#wash-fold">Wash &amp; Fold</a>
+      <a href="services.html#alterations">Alterations</a><a href="book.html">Pickup &amp; Delivery</a>
+    </div>
+    <div class="footer-col"><h5>Company</h5>
+      <a href="about.html">About Us</a><a href="services.html#pricing">Pricing</a><a href="about.html#contact">Contact</a>
+    </div>
+    <div class="footer-col"><h5>Book Now</h5>
+      <a href="book.html">Schedule Pickup</a><a href="tel:+15550000000">Call Us</a><a href="mailto:hello@ezcleanersplus.com">Email Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EZ Cleaners Plus. All rights reserved.</span>
+    <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase
